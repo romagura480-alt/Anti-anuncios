@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Limpiador de Enlaces Premium</title>
 
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0A0F1F;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #131A2D;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        text-align: center;
+        animation: fadein .5s;
+    }
+
+    @keyframes fadein {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        font-size: 23px;
+        color: #3BA3FF;
+        font-weight: bold;
+    }
+
+    input {
+        width: 90%;
+        padding: 13px;
+        border-radius: 12px;
+        border: none;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        background: #0D1325;
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+    }
+
+    input::placeholder {
+        color: #8092B3;
+    }
+
+    button {
+        padding: 12px 25px;
+        background: #0c70de;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0a5ec0;
+    }
+
+    #playerBox {
+        margin-top: 25px;
+        background: #0D1325;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 400px;
+        border-radius: 15px;
+        border: none;
+        margin-top: 15px;
+    }
+
+    .embedBox {
+        margin-top: 15px;
+        background: #080F24;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 14px;
+        word-break: break-all;
+    }
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>🔰 LIMPIADOR PREMIUM SIN POP-UPS</h2>
+
+    <input id="url" type="text" placeholder="Pega aquí el enlace del reproductor (Filemoon, Vidhide, Voe, etc.)">
+
+    <button onclick="generar()">Generar Reproductor Limpio</button>
+
+    <div id="playerBox"></div>
+</div>
+
+<script>
+function generar() {
+    let url = document.getElementById("url").value.trim();
+    if (!url) return alert("Pega un enlace válido.");
+
+    url = limpiar(url);
+
+    const embedLimpio = location.origin + location.pathname + "#clean=" + encodeURIComponent(url);
+
+    document.getElementById("playerBox").innerHTML = `
+        <div>
+            <h3>🎬 Reproductor Limpio:</h3>
+            <iframe src="${embedLimpio}"></iframe>
+
+            <h3>🔗 Enlace Embed Limpio:</h3>
+            <div class="embedBox">
+                <code>&lt;iframe src="${embedLimpio}" allowfullscreen&gt;&lt;/iframe&gt;</code>
+            </div>
+        </div>
+    `;
+}
+
+function limpiar(u) {
+    // Quitar basura
+    u = u.replace(/#.*/g, "").replace(/\?.*/g, "");
+
+    // Corregir acortadores
+    u = u.replace("filemooon", "filemoon");
+    return u;
+}
+
+// Cargar reproductor limpio automáticamente
+window.onload = () => {
+    const h = location.hash;
+    if (h.startsWith("#clean=")) {
+        const src = decodeURIComponent(h.replace("#clean=", ""));
+        document.body.innerHTML = `
+            <iframe 
+                src="${src}" 
+                sandbox="allow-same-origin allow-scripts allow-forms allow-pointer-lock"
+                allowfullscreen>
+            </iframe>
+        `;
+    }
+};
+</script>
+
+</body>
+</html>
